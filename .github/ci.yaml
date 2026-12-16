@@ -16,7 +16,7 @@ jobs:
       - name: checkout repository
         uses: actions/checkout@v4
         with:
-          fetch-deptch: 0
+          fetch-depth: 0
 
       - name: setup node js
         uses: actions/setup-node@v4
