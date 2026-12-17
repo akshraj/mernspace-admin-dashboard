@@ -1,10 +1,16 @@
 import { describe, expect, it } from 'vitest';
 import { render, screen } from '@testing-library/react';
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import LoginPage from './login';
 
 describe('Login page', () => {
+  const queryClient = new QueryClient();
   it('should render with required fields', () => {
-    render(<LoginPage />);
+    render(
+      <QueryClientProvider client={queryClient}>
+        <LoginPage />
+      </QueryClientProvider>,
+    );
     // getBy -> throws error if not found
     // findBy -> async
     // queryBy -> null

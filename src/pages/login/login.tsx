@@ -1,22 +1,45 @@
-import React from 'react';
-import { Button, Card, Checkbox, Flex, Form, Input, Layout, Space, type FormProps } from 'antd';
+import {
+  Alert,
+  Button,
+  Card,
+  Checkbox,
+  Flex,
+  Form,
+  Input,
+  Layout,
+  Space,
+  type FormProps,
+} from 'antd';
 import { LockFilled, LockOutlined, UserOutlined } from '@ant-design/icons';
+import { useMutation } from '@tanstack/react-query';
+import type { Credentials } from '../../types';
+import { login } from '../../http/api';
 
 type FieldType = {
-  username?: string;
-  password?: string;
+  username: string;
+  password: string;
   remember?: string;
 };
 
-const onFinish: FormProps<FieldType>['onFinish'] = (values) => {
-  console.log('Success:', values);
-};
-
-const onFinishFailed: FormProps<FieldType>['onFinishFailed'] = (errorInfo) => {
-  console.log('Failed:', errorInfo);
-};
-
 export default function LoginPage() {
+  const onFinish: FormProps<FieldType>['onFinish'] = (values) => {
+    mutate({ email: values.username, password: values.password });
+  };
+
+  const onFinishFailed: FormProps<FieldType>['onFinishFailed'] = (errorInfo) => {
+    console.log('Failed:', errorInfo);
+  };
+
+  const loginUser = async (userData: Credentials) => {
+    const { data } = await login(userData);
+    return data;
+  };
+
+  const { mutate, isPending, isError, error } = useMutation({
+    mutationFn: loginUser,
+    onSuccess: async () => {},
+  });
+
   return (
     <Layout style={{ height: '100vh', display: 'grid', placeItems: 'center' }}>
       <Space vertical size={16}>
@@ -37,6 +60,7 @@ export default function LoginPage() {
             onFinish={onFinish}
             onFinishFailed={onFinishFailed}
           >
+            {isError && <Alert style={{ marginBottom: 24 }} type="error" title={error.message} />}
             <Form.Item<FieldType>
               name="username"
               rules={[
@@ -64,7 +88,12 @@ export default function LoginPage() {
             </Flex>
 
             <Form.Item label={null}>
-              <Button type="primary" htmlType="submit" style={{ width: '100%' }}>
+              <Button
+                type="primary"
+                htmlType="submit"
+                style={{ width: '100%' }}
+                loading={isPending}
+              >
                 Log in
               </Button>
             </Form.Item>
