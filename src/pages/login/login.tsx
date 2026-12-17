@@ -65,7 +65,7 @@ export default function LoginPage() {
       // window.location.href = "http://clientui/url"
       setUser(data);
 
-      if (isAllowed(data.role)) {
+      if (!isAllowed(data.role)) {
         logoutMutate();
       }
     },
