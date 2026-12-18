@@ -3,6 +3,7 @@ import { Outlet } from 'react-router-dom';
 import { self } from '../http/api';
 import { useAuthStore } from '../store';
 import { useEffect } from 'react';
+import { AxiosError } from 'axios';
 
 export default function Root() {
   const { setUser } = useAuthStore();
@@ -14,10 +15,16 @@ export default function Root() {
   const {
     data: selfData,
     isLoading,
-    isError,
+    // isError,
   } = useQuery({
     queryKey: ['self-data'],
     queryFn: getSelf,
+    retry: (failureCount: number, error) => {
+      if (error instanceof AxiosError && error.response?.status === 401) {
+        return false;
+      }
+      return failureCount < 3;
+    },
   });
 
   useEffect(() => {
@@ -30,9 +37,9 @@ export default function Root() {
     return <div>Loading...</div>;
   }
 
-  if (isError) {
-    return <div>Error loading data</div>;
-  }
+  //   if (isError) {
+  //     return <div>Error loading data</div>;
+  //   }
 
   return <Outlet />;
 }

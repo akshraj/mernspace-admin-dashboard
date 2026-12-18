@@ -11,9 +11,11 @@ export const router = createBrowserRouter([
     element: <Root />,
     children: [
       {
+        path:"",
         element: <Dashboard />,
         children: [
           {
+            index:true,
             element: <HomePage />,
           },
         ],
