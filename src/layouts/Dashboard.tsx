@@ -7,8 +7,10 @@ export default function Dashboard() {
   if (!user) {
     return <Navigate to="/auth/login" replace={true} />;
   }
-  return <>
-  sdjkfhsdjkhfsd
-  <Outlet />
-  </>;
+  return (
+    <>
+      sdjkfhsdjkhfsd
+      <Outlet />
+    </>
+  );
 }
