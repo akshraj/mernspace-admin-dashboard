@@ -13,9 +13,10 @@ import {
 import { LockFilled, LockOutlined, UserOutlined } from '@ant-design/icons';
 import { useMutation, useQuery } from '@tanstack/react-query';
 import type { Credentials } from '../../types';
-import { login, self, logout } from '../../http/api';
+import { login, self } from '../../http/api';
 import { useAuthStore } from '../../store';
 import { usePermission } from '../../hooks/usePermission';
+import { useLogout } from '../../hooks/useLogout';
 
 type FieldType = {
   username: string;
@@ -24,11 +25,13 @@ type FieldType = {
 };
 
 export default function LoginPage() {
-  const { setUser, logout: logoutFromStore } = useAuthStore();
+  const { setUser } = useAuthStore();
   const { isAllowed } = usePermission();
   const onFinish: FormProps<FieldType>['onFinish'] = (values) => {
     mutate({ email: values.username, password: values.password });
   };
+
+  const { mutate: logoutMutate } = useLogout();
 
   const onFinishFailed: FormProps<FieldType>['onFinishFailed'] = (errorInfo) => {
     console.log('Failed:', errorInfo);
@@ -48,13 +51,6 @@ export default function LoginPage() {
     queryKey: ['self-data'],
     queryFn: getSelf,
     enabled: false,
-  });
-
-  const { mutate: logoutMutate } = useMutation({
-    mutationFn: logout,
-    onSuccess: () => {
-      logoutFromStore();
-    },
   });
 
   const { mutate, isPending, isError, error } = useMutation({
