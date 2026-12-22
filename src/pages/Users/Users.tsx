@@ -4,6 +4,7 @@ import { Breadcrumb, Space, Table, type TableProps } from 'antd';
 import { Link } from 'react-router-dom';
 import { getUsers } from '../../http/api';
 import type { User } from '../../types';
+import UsersFilter from './UsersFilter';
 
 export default function UsersPage() {
   const {
@@ -63,6 +64,8 @@ export default function UsersPage() {
           },
         ]}
       />
+
+      <UsersFilter />
       {isUsersDataLoading && <div>Loading...</div>}
       {isUsersLoadingError && <div>{userLoadingError.message}</div>}
 

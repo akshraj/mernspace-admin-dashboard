@@ -6,6 +6,7 @@ import NonAuth from './layouts/NoAuth';
 import Root from './layouts/Root';
 import UsersPage from './pages/Users/Users';
 import RestaurantsPage from './pages/RestaurantsPage';
+import RoleBasedProtectedRoute from './protectedRoutes/RoleBasedProtectedRoute';
 
 export const router = createBrowserRouter([
   {
@@ -13,7 +14,6 @@ export const router = createBrowserRouter([
     element: <Root />,
     children: [
       {
-        path: '',
         element: <Dashboard />,
         children: [
           {
@@ -21,8 +21,13 @@ export const router = createBrowserRouter([
             element: <HomePage />,
           },
           {
-            path: 'users',
-            element: <UsersPage />,
+            element: <RoleBasedProtectedRoute allowedRoles={['admin']} />,
+            children: [
+              {
+                path: 'users',
+                element: <UsersPage />,
+              },
+            ],
           },
           {
             path: 'restaurants',

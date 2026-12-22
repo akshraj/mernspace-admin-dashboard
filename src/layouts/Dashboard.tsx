@@ -12,33 +12,67 @@ import { useLogout } from '../hooks/useLogout';
 
 const { Header, Content, Sider } = Layout;
 
-type MenuItem = Required<MenuProps>['items'][number];
+type MenuItem = NonNullable<MenuProps['items']>[number];
+
+type CustomMenuItem = NonNullable<MenuItem> & {
+  priority: number;
+};
 
 function getItem(
   label: React.ReactNode,
   key: React.Key,
   icon?: React.ReactNode,
+  priority = 0,
   children?: MenuItem[],
-): MenuItem {
+): CustomMenuItem {
   return {
     key,
     icon,
-    children,
     label,
-  } as MenuItem;
+    priority,
+    ...(children?.length ? { children } : {}),
+  } as CustomMenuItem;
 }
 
-const items: MenuItem[] = [
-  getItem(<NavLink to="/">Home</NavLink>, '/', <Icon component={Home} />),
-  getItem(<NavLink to="/users">Users</NavLink>, '/users', <Icon component={UserIcon} />),
-  getItem(
-    <NavLink to="/restaurants">Restaurants</NavLink>,
-    '/restaurants',
-    <Icon component={FoodIcon} />,
-  ),
-  getItem(<NavLink to="/products">Products</NavLink>, '/products', <Icon component={BasketIcon} />),
-  getItem(<NavLink to="/promos">Promos</NavLink>, '/promos', <Icon component={GiftIcon} />),
-];
+const getMenuItems = (role: string): CustomMenuItem[] => {
+  const baseMenuItems = [
+    getItem(<NavLink to="/">Home</NavLink>, '/', <Icon component={Home} />, 0),
+    getItem(
+      <NavLink to="/restaurants">Restaurants</NavLink>,
+      '/restaurants',
+      <Icon component={FoodIcon} />,
+      2,
+    ),
+    getItem(
+      <NavLink to="/products">Products</NavLink>,
+      '/products',
+      <Icon component={BasketIcon} />,
+      3,
+    ),
+    getItem(<NavLink to="/promos">Promos</NavLink>, '/promos', <Icon component={GiftIcon} />, 4),
+  ];
+
+  if (role === 'admin') {
+    return [
+      ...baseMenuItems,
+      getItem(<NavLink to="/users">Users</NavLink>, '/users', <Icon component={UserIcon} />, 1),
+    ];
+  }
+
+  return baseMenuItems;
+};
+
+// const items: MenuItem[] = [
+//   getItem(<NavLink to="/">Home</NavLink>, '/', <Icon component={Home} />),
+//   getItem(<NavLink to="/users">Users</NavLink>, '/users', <Icon component={UserIcon} />),
+//   getItem(
+//     <NavLink to="/restaurants">Restaurants</NavLink>,
+//     '/restaurants',
+//     <Icon component={FoodIcon} />,
+//   ),
+//   getItem(<NavLink to="/products">Products</NavLink>, '/products', <Icon component={BasketIcon} />),
+//   getItem(<NavLink to="/promos">Promos</NavLink>, '/promos', <Icon component={GiftIcon} />),
+// ];
 
 export default function Dashboard() {
   const { user } = useAuthStore();
@@ -50,6 +84,8 @@ export default function Dashboard() {
   } = theme.useToken();
 
   const { mutate: logoutMutate } = useLogout();
+
+  const items = getMenuItems(user?.role as string).sort((a, b) => a.priority - b.priority);
 
   if (!user) {
     return <Navigate to="/auth/login" replace={true} />;
