@@ -5,7 +5,7 @@ import Dashboard from './layouts/Dashboard';
 import NonAuth from './layouts/NoAuth';
 import Root from './layouts/Root';
 import UsersPage from './pages/Users/Users';
-import RestaurantsPage from './pages/RestaurantsPage';
+import RestaurantsPage from './pages/restaurants/Restaurants';
 import RoleBasedProtectedRoute from './protectedRoutes/RoleBasedProtectedRoute';
 
 export const router = createBrowserRouter([

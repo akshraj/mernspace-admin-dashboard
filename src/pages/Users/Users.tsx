@@ -1,14 +1,18 @@
 import { PlusOutlined, RightOutlined } from '@ant-design/icons';
 import { useQuery } from '@tanstack/react-query';
-import { Breadcrumb, Button, Drawer, Space, Table, type TableProps } from 'antd';
+import { Breadcrumb, Button, Drawer, Form, Space, Table, theme, type TableProps } from 'antd';
 import { Link } from 'react-router-dom';
 import { getUsers } from '../../http/api';
 import type { User } from '../../types';
 import UsersFilter from './UsersFilter';
 import { useState } from 'react';
+import UserForm from './forms/UserForm';
 
 export default function UsersPage() {
   const [open, setOpen] = useState(false);
+  const {
+    token: { colorBgLayout },
+  } = theme.useToken();
   const {
     data: usersData,
     isLoading: isUsersDataLoading,
@@ -96,6 +100,7 @@ export default function UsersPage() {
         open={open}
         size={720}
         destroyOnHidden
+        styles={{ body: { background: colorBgLayout } }}
         extra={
           <Space>
             <Button onClick={onClose}>Cancel</Button>
@@ -105,9 +110,9 @@ export default function UsersPage() {
           </Space>
         }
       >
-        <p>Some contents...</p>
-        <p>Some contents...</p>
-        <p>Some contents...</p>
+        <Form layout="vertical">
+          <UserForm />
+        </Form>
       </Drawer>
     </Space>
   );

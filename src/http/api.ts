@@ -10,3 +10,7 @@ export const logout = () => api.post('/auth/logout');
 // User service
 
 export const getUsers = () => api.get('/users');
+
+// Tenant service
+
+export const getRestaurants = () => api.get('/tenants');
