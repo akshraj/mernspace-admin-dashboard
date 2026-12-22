@@ -1,5 +1,4 @@
 import { Card, Col, Form, Input, Row, Select, Space } from 'antd';
-import React from 'react';
 import { getRestaurants } from '../../../http/api';
 import { useQuery } from '@tanstack/react-query';
 import type { Tenant } from '../../../types';
@@ -21,19 +20,40 @@ export default function UserForm() {
           <Card title="Basic info">
             <Row gutter={10}>
               <Col span={12}>
-                <Form.Item label="First Name" name="firstName">
+                <Form.Item
+                  label="First Name"
+                  name="firstName"
+                  rules={[{ required: true, message: 'First name is required' }]}
+                >
                   <Input placeholder="First Name" size="large" />
                 </Form.Item>
               </Col>
               <Col span={12}>
-                <Form.Item label="Last Name" name="lastName">
+                <Form.Item
+                  label="Last Name"
+                  name="lastName"
+                  rules={[{ required: true, message: 'Last name is required' }]}
+                >
                   <Input placeholder="Last Name" size="large" />
                 </Form.Item>
               </Col>
             </Row>
             <Row gutter={10}>
               <Col span={12}>
-                <Form.Item label="Email" name="email">
+                <Form.Item
+                  label="Email"
+                  name="email"
+                  rules={[
+                    {
+                      required: true,
+                      message: 'Email is required',
+                    },
+                    {
+                      type: 'email',
+                      message: 'Email is invalid',
+                    },
+                  ]}
+                >
                   <Input placeholder="Email" size="large" />
                 </Form.Item>
               </Col>
@@ -42,7 +62,16 @@ export default function UserForm() {
           <Card title="Security info">
             <Row gutter={10}>
               <Col span={12}>
-                <Form.Item label="Password" name="password">
+                <Form.Item
+                  label="Password"
+                  name="password"
+                  rules={[
+                    {
+                      required: true,
+                      message: 'Password is required',
+                    },
+                  ]}
+                >
                   <Input.Password placeholder="Password" size="large" />
                 </Form.Item>
               </Col>
@@ -51,7 +80,16 @@ export default function UserForm() {
           <Card title="Role">
             <Row gutter={10}>
               <Col span={12}>
-                <Form.Item label="Role" name="role">
+                <Form.Item
+                  label="Role"
+                  name="role"
+                  rules={[
+                    {
+                      required: true,
+                      message: 'Role is required',
+                    },
+                  ]}
+                >
                   <Select
                     size="large"
                     style={{ width: '100%' }}
@@ -67,7 +105,16 @@ export default function UserForm() {
                 </Form.Item>
               </Col>
               <Col span={12}>
-                <Form.Item label="Tenant" name="Id">
+                <Form.Item
+                  label="Restaurant"
+                  name="tenantId"
+                  rules={[
+                    {
+                      required: true,
+                      message: 'Restaurant is required',
+                    },
+                  ]}
+                >
                   <Select
                     size="large"
                     style={{ width: '100%' }}
