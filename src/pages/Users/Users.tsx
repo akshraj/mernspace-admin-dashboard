@@ -1,12 +1,14 @@
-import { RightOutlined } from '@ant-design/icons';
+import { PlusOutlined, RightOutlined } from '@ant-design/icons';
 import { useQuery } from '@tanstack/react-query';
-import { Breadcrumb, Space, Table, type TableProps } from 'antd';
+import { Breadcrumb, Button, Drawer, Space, Table, type TableProps } from 'antd';
 import { Link } from 'react-router-dom';
 import { getUsers } from '../../http/api';
 import type { User } from '../../types';
 import UsersFilter from './UsersFilter';
+import { useState } from 'react';
 
 export default function UsersPage() {
+  const [open, setOpen] = useState(false);
   const {
     data: usersData,
     isLoading: isUsersDataLoading,
@@ -47,6 +49,18 @@ export default function UsersPage() {
     },
   ];
 
+  const onFilterChange = (filterName: string, filterValue: string) => {
+    console.log(filterName, filterValue);
+  };
+
+  const showDrawer = () => {
+    setOpen(true);
+  };
+
+  const onClose = () => {
+    setOpen(false);
+  };
+
   return (
     <Space orientation="vertical" size="large" style={{ width: '100%' }}>
       <Breadcrumb
@@ -65,11 +79,36 @@ export default function UsersPage() {
         ]}
       />
 
-      <UsersFilter />
+      <UsersFilter onFilterChange={onFilterChange}>
+        <Button type="primary" icon={<PlusOutlined />} onClick={showDrawer}>
+          Create New User
+        </Button>
+      </UsersFilter>
       {isUsersDataLoading && <div>Loading...</div>}
       {isUsersLoadingError && <div>{userLoadingError.message}</div>}
 
-      <Table<User> columns={columns} dataSource={usersData?.data} />
+      <Table<User> columns={columns} dataSource={usersData?.data} rowKey="id" />
+
+      <Drawer
+        title="Create User"
+        closable={{ 'aria-label': 'Close Button' }}
+        onClose={onClose}
+        open={open}
+        size={720}
+        destroyOnHidden
+        extra={
+          <Space>
+            <Button onClick={onClose}>Cancel</Button>
+            <Button type="primary" onClick={onClose}>
+              Submit
+            </Button>
+          </Space>
+        }
+      >
+        <p>Some contents...</p>
+        <p>Some contents...</p>
+        <p>Some contents...</p>
+      </Drawer>
     </Space>
   );
 }

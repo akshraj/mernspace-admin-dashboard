@@ -1,14 +1,23 @@
-import { PlusOutlined } from '@ant-design/icons';
-import { Button, Card, Col, Input, Row, Select } from 'antd';
+import { Card, Col, Input, Row, Select } from 'antd';
+import type { ReactNode } from 'react';
 
-export default function UsersFilter() {
+type UsersFilterProps = {
+  onFilterChange: (filterName: string, filterValue: string) => void;
+  children: ReactNode;
+};
+
+export default function UsersFilter({ onFilterChange, children }: Readonly<UsersFilterProps>) {
   return (
     <Card>
       <Row justify="space-between">
         <Col span={16}>
           <Row gutter={10}>
             <Col span={8}>
-              <Input.Search placeholder="Search" />
+              <Input.Search
+                placeholder="Search"
+                onChange={(e) => onFilterChange('searchFilter', e.target.value)}
+                allowClear
+              />
             </Col>
             <Col span={8}>
               <Select
@@ -20,25 +29,25 @@ export default function UsersFilter() {
                   { label: 'Customer', value: 'customer' },
                   { label: 'Manager', value: 'manager' },
                 ]}
+                onChange={(selectedItem) => onFilterChange('roleFilter', selectedItem)}
               />
             </Col>
             <Col span={8}>
               <Select
                 style={{ width: '100%' }}
-                placeholder="Select Role"
+                placeholder="Select Status"
                 allowClear
                 options={[
                   { label: 'Banned', value: 'banned' },
                   { label: 'Active', value: 'active' },
                 ]}
+                onChange={(selectedItem) => onFilterChange('statusFilter', selectedItem)}
               />
             </Col>
           </Row>
         </Col>
         <Col span={8} style={{ display: 'flex', justifyContent: 'end' }}>
-          <Button type="primary" icon={<PlusOutlined />} onClick={() => {}}>
-            Create New User
-          </Button>
+          {children}
         </Col>
       </Row>
     </Card>
