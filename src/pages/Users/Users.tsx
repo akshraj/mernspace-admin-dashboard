@@ -84,7 +84,7 @@ export default function UsersPage() {
       />
 
       <UsersFilter onFilterChange={onFilterChange}>
-        <Button type="primary" icon={<PlusOutlined />} onClick={showDrawer}>
+        <Button type="primary" icon={<PlusOutlined />} onClick={showDrawer} size="large">
           Create New User
         </Button>
       </UsersFilter>

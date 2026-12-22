@@ -75,7 +75,7 @@ export default function RestaurantsPage() {
       />
 
       <RestaurantsFilter onFilterChange={onFilterChange}>
-        <Button type="primary" icon={<PlusOutlined />} onClick={showDrawer}>
+        <Button type="primary" icon={<PlusOutlined />} onClick={showDrawer} size="large">
           Create New Restaurant
         </Button>
       </RestaurantsFilter>

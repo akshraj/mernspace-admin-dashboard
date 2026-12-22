@@ -20,6 +20,7 @@ export default function RestaurantsFilter({
                 placeholder="Search"
                 onChange={(e) => onFilterChange('searchFilter', e.target.value)}
                 allowClear
+                size="large"
               />
             </Col>
           </Row>

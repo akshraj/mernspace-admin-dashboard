@@ -11,3 +11,9 @@ export type User = {
   createdAt: string;
   updatedAt: string;
 };
+
+export type Tenant = {
+  name: string;
+  address: string;
+  id: number;
+};

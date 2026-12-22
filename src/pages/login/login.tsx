@@ -95,14 +95,14 @@ export default function LoginPage() {
                 { type: 'email', message: 'Email is not valid' },
               ]}
             >
-              <Input prefix={<UserOutlined />} placeholder="Username" />
+              <Input prefix={<UserOutlined />} placeholder="Username" size="large" />
             </Form.Item>
 
             <Form.Item<FieldType>
               name="password"
               rules={[{ required: true, message: 'Please input your password' }]}
             >
-              <Input.Password prefix={<LockOutlined />} placeholder="Password" />
+              <Input.Password prefix={<LockOutlined />} placeholder="Password" size="large" />
             </Form.Item>
 
             <Flex justify="space-between" align="baseline">
@@ -120,6 +120,7 @@ export default function LoginPage() {
                 htmlType="submit"
                 style={{ width: '100%' }}
                 loading={isPending}
+                size="large"
               >
                 Log in
               </Button>

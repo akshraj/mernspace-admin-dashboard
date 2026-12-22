@@ -17,10 +17,12 @@ export default function UsersFilter({ onFilterChange, children }: Readonly<Users
                 placeholder="Search"
                 onChange={(e) => onFilterChange('searchFilter', e.target.value)}
                 allowClear
+                size="large"
               />
             </Col>
             <Col span={8}>
               <Select
+                size="large"
                 style={{ width: '100%' }}
                 placeholder="Select Role"
                 allowClear
@@ -34,6 +36,7 @@ export default function UsersFilter({ onFilterChange, children }: Readonly<Users
             </Col>
             <Col span={8}>
               <Select
+                size="large"
                 style={{ width: '100%' }}
                 placeholder="Select Status"
                 allowClear
