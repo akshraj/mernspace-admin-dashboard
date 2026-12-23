@@ -1,13 +1,16 @@
 import { PlusOutlined, RightOutlined } from '@ant-design/icons';
-import { useQuery } from '@tanstack/react-query';
-import { Breadcrumb, Button, Drawer, Space, Table, theme, type TableProps } from 'antd';
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import { Breadcrumb, Button, Drawer, Form, Space, Table, theme, type TableProps } from 'antd';
 import { Link } from 'react-router-dom';
 import { useState } from 'react';
-import { getRestaurants } from '../../http/api';
+import { addTenant, getRestaurants } from '../../http/api';
 import type { User } from '../../types';
 import RestaurantsFilter from './RestaurantsFilter';
+import RestaurantForm from './forms/RestaurantForm';
 
 export default function RestaurantsPage() {
+  const queryClient = useQueryClient();
+  const [form] = Form.useForm();
   const [open, setOpen] = useState(false);
   const {
     token: { colorBgLayout },
@@ -23,6 +26,18 @@ export default function RestaurantsPage() {
       const { data } = await getRestaurants();
 
       return data;
+    },
+  });
+
+  const { mutate: addRestaurantMutate } = useMutation({
+    mutationFn: addTenant,
+    onSuccess: (res) => {
+      if (res.status === 201) {
+        onClose();
+        void queryClient.invalidateQueries({
+          queryKey: ['restaurants'],
+        });
+      }
     },
   });
 
@@ -53,7 +68,13 @@ export default function RestaurantsPage() {
   };
 
   const onClose = () => {
+    form.resetFields();
     setOpen(false);
+  };
+
+  const onHandleSubmit = async () => {
+    await form.validateFields();
+    addRestaurantMutate(form.getFieldsValue());
   };
 
   return (
@@ -76,7 +97,7 @@ export default function RestaurantsPage() {
 
       <RestaurantsFilter onFilterChange={onFilterChange}>
         <Button type="primary" icon={<PlusOutlined />} onClick={showDrawer} size="large">
-          Create New Restaurant
+          Add Restaurant
         </Button>
       </RestaurantsFilter>
       {isRestaurantsDataLoading && <div>Loading...</div>}
@@ -85,7 +106,7 @@ export default function RestaurantsPage() {
       <Table<User> columns={columns} dataSource={restaurantsData?.data} rowKey="id" />
 
       <Drawer
-        title="Create Restaurant"
+        title="Add Restaurant"
         closable={{ 'aria-label': 'Close Button' }}
         onClose={onClose}
         styles={{ body: { background: colorBgLayout } }}
@@ -94,16 +115,18 @@ export default function RestaurantsPage() {
         destroyOnHidden
         extra={
           <Space>
-            <Button onClick={onClose}>Cancel</Button>
-            <Button type="primary" onClick={onClose}>
+            <Button onClick={onClose} size="large">
+              Cancel
+            </Button>
+            <Button type="primary" onClick={onHandleSubmit} size="large">
               Submit
             </Button>
           </Space>
         }
       >
-        <p>Some contents...</p>
-        <p>Some contents...</p>
-        <p>Some contents...</p>
+        <Form layout="vertical" form={form}>
+          <RestaurantForm />
+        </Form>
       </Drawer>
     </Space>
   );

@@ -1,14 +1,16 @@
 import { PlusOutlined, RightOutlined } from '@ant-design/icons';
-import { useQuery } from '@tanstack/react-query';
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { Breadcrumb, Button, Drawer, Form, Space, Table, theme, type TableProps } from 'antd';
 import { Link } from 'react-router-dom';
-import { getUsers } from '../../http/api';
+import { addUser, getUsers } from '../../http/api';
 import type { User } from '../../types';
 import UsersFilter from './UsersFilter';
 import { useState } from 'react';
 import UserForm from './forms/UserForm';
 
 export default function UsersPage() {
+  const queryClient = useQueryClient();
+  const [form] = Form.useForm();
   const [open, setOpen] = useState(false);
   const {
     token: { colorBgLayout },
@@ -24,6 +26,18 @@ export default function UsersPage() {
       const { data } = await getUsers();
 
       return data;
+    },
+  });
+
+  const { mutate: addUserMutate } = useMutation({
+    mutationFn: addUser,
+    onSuccess: (res) => {
+      if (res.status === 201) {
+        onClose();
+        void queryClient.invalidateQueries({
+          queryKey: ['users'],
+        });
+      }
     },
   });
 
@@ -62,7 +76,13 @@ export default function UsersPage() {
   };
 
   const onClose = () => {
+    form.resetFields();
     setOpen(false);
+  };
+
+  const onHandleSubmit = async () => {
+    await form.validateFields();
+    addUserMutate(form.getFieldsValue());
   };
 
   return (
@@ -85,7 +105,7 @@ export default function UsersPage() {
 
       <UsersFilter onFilterChange={onFilterChange}>
         <Button type="primary" icon={<PlusOutlined />} onClick={showDrawer} size="large">
-          Create New User
+          Add User
         </Button>
       </UsersFilter>
       {isUsersDataLoading && <div>Loading...</div>}
@@ -94,7 +114,7 @@ export default function UsersPage() {
       <Table<User> columns={columns} dataSource={usersData?.data} rowKey="id" />
 
       <Drawer
-        title="Create User"
+        title="Add User"
         closable={{ 'aria-label': 'Close Button' }}
         onClose={onClose}
         open={open}
@@ -103,14 +123,16 @@ export default function UsersPage() {
         styles={{ body: { background: colorBgLayout } }}
         extra={
           <Space>
-            <Button onClick={onClose}>Cancel</Button>
-            <Button type="primary" onClick={onClose}>
+            <Button onClick={onClose} size="large">
+              Cancel
+            </Button>
+            <Button type="primary" onClick={onHandleSubmit} size="large">
               Submit
             </Button>
           </Space>
         }
       >
-        <Form layout="vertical">
+        <Form layout="vertical" form={form}>
           <UserForm />
         </Form>
       </Drawer>

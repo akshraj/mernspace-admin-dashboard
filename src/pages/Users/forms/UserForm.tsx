@@ -100,7 +100,6 @@ export default function UserForm() {
                       { label: 'Customer', value: 'customer' },
                       { label: 'Manager', value: 'manager' },
                     ]}
-                    onChange={() => {}}
                   />
                 </Form.Item>
               </Col>
@@ -124,7 +123,6 @@ export default function UserForm() {
                       label: restaurant.name,
                       value: restaurant.id,
                     }))}
-                    onChange={() => {}}
                   />
                 </Form.Item>
               </Col>

@@ -17,3 +17,18 @@ export type Tenant = {
   address: string;
   id: number;
 };
+
+export type Role = 'admin' | 'manager' | 'customer';
+export type UserRequest = {
+  firstName: string;
+  lastName: string;
+  email: string;
+  password: string;
+  tenantId: number | null;
+  role: Role;
+};
+
+export type TenantRequest = {
+  name: string;
+  address: string;
+};
